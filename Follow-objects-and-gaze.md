@@ -8,4 +8,4 @@ Every time one of the tracked objects moves, a message will be sent to Greta so 
 
 Every time the gazed at object moves, a message will be sent to Greta so that it is updated in its environment and Greta's gaze changes.
 
-/!\ Careful : if a gaze at object moves too much, Greta might not hold on and crash.
+/!\ Careful : if a gaze at object moves too much, Greta might not hold on and end up crashing.
