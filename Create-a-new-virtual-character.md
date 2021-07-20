@@ -1,7 +1,7 @@
 
-# New Virtual Characters 
+# Steps to create new virtual characters 
 
-To create new virtual characters more realistic than the ones used in [the Greta wiki](https://github.com/isir/greta/wiki/) with Ogre3D player, we will be using The High Definition Render Pipeline (HDRP) with Unity , that creates high fidelity visuals.
+To create new virtual characters more realistic than the ones used in [Greta](https://github.com/isir/greta/wiki/) platform that uses Ogre3D player as a rendering engine, we will be using The High Definition Render Pipeline (HDRP) with Unity , that creates high fidelity visuals.
 Skin setups for the characters are recreated to be able to adapt to all the characters of Autodesk Character Generator. Some textures are retouched and new ones are generated to give a more realistic look.
 
 ## Content
