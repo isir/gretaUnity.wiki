@@ -71,7 +71,7 @@ The material is an HDRP lit shader material edited using shadergraph. It uses su
 
 - Base Map: color map that defines the color of the texture without any diffuse reflection 
 - BlendColorMap: face tonality colors that are blended with the main color map (one for the female character, one for the male character)
-- Smoothness map/ Mask Map/or Roughness Map: the map that defines the shininess of the surface
+- Smoothness map/ Mask Map/or Roughness Map: the map that defines the shininess of the surface, it describes the surface irregularities that cause light diffusion
 - Normal Map: Common map that includes the wrinkles on the face, scratches on the mouth...
 - Second Normal Map : Normal Map that is generated from Autodesk Character Generator
 - Thickness Map : it is used as a mask for subsurface scattering 
@@ -82,7 +82,7 @@ The maps are found in the (Assets/Resources/Textures) except for the color base 
  
 In HDRP, there are materials that use subsurface scattering, a mechanism in which the light that penetrates a translucent surface, is scattered and leaves the surface at a different point. It is used especially to improve the quality of skin shading. An asset, called the diffusion profile,  is used to store most of the subsurface scattering settings and it is included in the shader ("Skin_diffusionProfile" qui se trouve dans (Assets/Resources/DiffusionProfiles)  
 
-![teextureMaps](https://user-images.githubusercontent.com/80004856/130953852-6c0ff7af-a1df-4fb9-8954-aff51adc2dbf.PNG)
+![image](https://user-images.githubusercontent.com/80004856/130954922-4d1715f4-33c5-49f3-9645-e1cf4c6d5201.png)
 
 ### 2- Clothes Materials
 
@@ -100,7 +100,7 @@ The shader consists of the following elements :
  
 - First Normal Map: normal map for the fabric texture 
 
-	- NormalStrength  value of how much it is illusion
+	- NormalStrength: value of the strength of the normal map
      - Tiling First Normal Map 
      - Offset First Normal Map 
 
@@ -188,6 +188,7 @@ We will add two new materials , "_shirt" and "_Pants".
 
 - If you’re in the object mode , select the character's 3D mesh then select edit mode to be able to select the polygons of the mesh
 - Edit mode → select faces →  start selecting the faces that correspond to the character’s shirt. The color of the face will turn orange when you select it.
+- If you want to have an extrusion effect for the clothes: select the polygons that you want to be extruded by having the face selection turned on --> face --> extrude face and choose visually the amount of the extrusion. Then to have a smooth effet (not edgy), select the new edges of the border and bevel them : ctrlB to bevel and with the mouse wheel to add segments.
 - In Materials Properties , select the shirt material and click assign to assign the polygons selected to the shirt material newly created 
 **Note : ** To visualize more clearly the effects: change the base color of the material in the materials property and select the viewport shading as a material preview. If some of the polygons were not selected right, select the missed ones and reassign the material. 
 - Follow the same steps for the pants
@@ -201,15 +202,28 @@ If you are not in the HDRP (High Definition Render Pipeline) mode, you will need
 - Create a new folder in the characters folder after your character's name in the Assets/Models/Characters. 
 - Import the new mesh's .fbx to the folder
 - Create a new "Textures" folder inside the new folder
-- Create a new "Materials" folder inside the new folder and make sure of using the right syntax.
 - Select the .fbx --> inspector --> materials --> extract textures and choose the textures folder newly created 
 
 Your new character’s folder must now contain the .fbx , and two folders : Textures, Materials 
 
-### 3.2. Generate the new materials 
+### 3.2. Generate the new character
 
-- Drag the .fbx into the unity scene. Select it --> Inspector --> Add Component --> Add the AutodeskCharacterManager script 
-In the inspector , edit the following to the script:
+An editor script called 'charactermanager' is used to generate the new character. It has options like : 
+- generating the new character: to create new materials and associate them to the right meshes
+- Rescale Hands: to rescale the hands that are disproportionate 
+- Fix the right hand's bones : to fix the incorrect rotation of the bones that are imported from blender
+- Add wig : add a new wig to the female characters
+- Create Prefab: set the finished model in a prefab asset so it will be used for other scenes.
+
+The following image presents the different functions of the script and the inspector of the 'characterGenerator'
+
+![CodeArchitecture_new](https://user-images.githubusercontent.com/80004856/130968120-a9864706-f4e7-456d-8d65-555f6e1cc756.png)
+
+Steps: 
+
+Open the 'ConferenceStage' Scene in Unity.
+In the hierarchy, there's an empty game object called "CharacterGenerator", go to its inspector and edit the following properties of the script:
+
 - add the character's name 
 - drag the .fbx to the character's folder 
 - drag the _color map from the textures folder to the color map 
@@ -218,11 +232,12 @@ In the inspector , edit the following to the script:
 - choose the shirt's color
 - choose the color of the eyes 
 - choose the model gender 
-- click on generate the new character .
+- click on 'generate the new character' 
 
-New materials ( body , left and right eyes, pants and shirt ) will be added in the materials folder and the transparent materials will be automatically assigned to the eyes. You can change some properties values of the materials if you want to make some changes, like changing the clothes wrinkles rotation , changing the clothes texture .. etc. 
+New materials ( body , left and right eyes, pants and shirt ) will be added in the materials folder and the transparent materials will be automatically assigned to the eyes. You can modify some of the properties values of the materials if you're not satisfied with the result, like changing the clothes wrinkles rotation , changing the clothes texture .. etc. 
 
 - click on rescale hands if you find that the hands are not proportional
 - click on fix the right hand's bones if you see that the right hand's bones are rotated 
+- click on add wig for female characters if you want to change the hair model and add a new one. The new hair model might not be positioned in the right place, it has to be repositioned manually according to the character's head position and scale. 
  
 Once you're happy with the results , click on create the prefab and your new character will be in the prefabs folder so that it can be used in any Unity project.
