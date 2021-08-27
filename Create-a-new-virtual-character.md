@@ -70,16 +70,30 @@ this material should be associated to the following components (H_DDS_Highres, H
 The material is an HDRP lit shader material edited using shadergraph. It uses subsurface scattering as a material type. Eighth textures are included:
 
 - Base Map: color map that defines the color of the texture without any diffuse reflection 
-- BlendColorMap: face tonality colors that are blended with the main color map (one for the female character, one for the male character)
 - Smoothness map/ Mask Map/or Roughness Map: the map that defines the shininess of the surface, it describes the surface irregularities that cause light diffusion
 - Normal Map: Common map that includes the wrinkles on the face, scratches on the mouth...
 - Second Normal Map : Normal Map that is generated from Autodesk Character Generator
 - Thickness Map : it is used as a mask for subsurface scattering 
 - Detail Map : normal map for the skin details pores (the texture is taken from the digital human tech package) 
 - Smoothness Detail Map: smoothness of the detail map
+- BlendColorMap: face tonality colors that are blended with the main color map (one for the female character, one for the male character)
+
+   The skin has different color zones, an optimized visual result is perceptible after adding three colors: 
+      - Yellow: on the zones closest to the bone, areas devoid of muscles and red blood cells, like the forehead, collarbones
+      - Blue: On places where microscopic hairs grow and where the veins are more prominent, such as under the eyes and mustaches for men.
+      - Red: On places,  where cells, arteries and muscles can be seen, like the cheeks, lips, nose and eyelids
+
+   Since all the characters have the same UVmaps, we painted a new texture that corresponds to the zolor tones of the facial skin, and added a 
+   transparency so it will be blended on top of the main bitmap texture as seen in the image below
+
+<p align="center">
+
+<img alt="drawing" src="https://user-images.githubusercontent.com/80004856/131157598-0a1637bc-ba77-41f9-be29-9729107f492d.png">
+
+</p>
 
 The maps are found in the (Assets/Resources/Textures) except for the color base map and the first normal map that have to be integrated depending on each character.
- 
+
 In HDRP, there are materials that use subsurface scattering, a mechanism in which the light that penetrates a translucent surface, is scattered and leaves the surface at a different point. It is used especially to improve the quality of skin shading. An asset, called the diffusion profile,  is used to store most of the subsurface scattering settings and it is included in the shader ("Skin_diffusionProfile" qui se trouve dans (Assets/Resources/DiffusionProfiles)  
 
 ![image](https://user-images.githubusercontent.com/80004856/130954922-4d1715f4-33c5-49f3-9645-e1cf4c6d5201.png)
@@ -95,6 +109,8 @@ The shader consists of the following elements :
 	- Tiling Color Map values → to tile the UV map used for scrolling textures to set the scale of the color map 
 	- Offset Color Map values → to offset the uv map to set the appropriate position
 	- Color Map Rotation values → to rotate the uv map if it is necessary 
+
+You can change manually the texture of the fabric by using the texture samples in 'Assets/Resources/Textures/Clothes' and you can change the tiling and offset property accordingly.
 
 - The color of the map : to add a color to the base color map. It is recommended to use a whit colormap so the final color will be the same as the color input value and not affected by another color .
  
@@ -234,7 +250,7 @@ In the hierarchy, there's an empty game object called "CharacterGenerator", go t
 - choose the model gender 
 - click on 'generate the new character' 
 
-New materials ( body , left and right eyes, pants and shirt ) will be added in the materials folder and the transparent materials will be automatically assigned to the eyes. You can modify some of the properties values of the materials if you're not satisfied with the result, like changing the clothes wrinkles rotation , changing the clothes texture .. etc. 
+New materials (body , left and right eyes, pants and shirt) will be added in the materials folder and the transparent materials will be automatically assigned to the eyes. You can modify some of the properties values of the materials if you're not satisfied with the result, like changing the clothes wrinkles rotation , changing the clothes texture .. etc. 
 
 - click on rescale hands if you find that the hands are not proportional
 - click on fix the right hand's bones if you see that the right hand's bones are rotated 
