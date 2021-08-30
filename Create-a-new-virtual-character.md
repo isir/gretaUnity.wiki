@@ -233,12 +233,19 @@ An editor script called 'charactermanager' is used to generate the new character
 
 The following image presents the different functions of the script and the inspector of the 'characterGenerator'
 
-![CodeArchitecture_new](https://user-images.githubusercontent.com/80004856/130968120-a9864706-f4e7-456d-8d65-555f6e1cc756.png)
+![CodeArchitecture_new](https://user-images.githubusercontent.com/16133942/131349177-e63ffd40-d338-42a3-b56f-ea75acc119b6.png)
 
 Steps: 
 
-Open the 'ConferenceStage' Scene in Unity.
-In the hierarchy, there's an empty game object called "CharacterGenerator", go to its inspector and edit the following properties of the script:
+use the prefab FemaleCharGeneratorSample in your scene.
+
+OR
+
+Alternatively, open the 'TestNewCharacter' Scene in Unity. In the hierarchy, there's an empty game object called "Generators" and several children with a "CharacterGenerator" component, go to one of them.
+
+
+
+In its inspector and edit the following properties of the script:
 
 - add the character's name 
 - drag the .fbx to the character's folder 
